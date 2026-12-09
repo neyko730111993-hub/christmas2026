@@ -462,6 +462,33 @@ body.ent-image .enter{
 @media (prefers-reduced-motion:reduce){
   *{transition-duration:.01ms !important;animation:none !important}
 }
+
+/* Portrait phones keep the existing image at its natural proportions.
+   Use its top and bottom as framing, over a quiet central wall. */
+@media (max-width: 600px) and (orientation: portrait) {
+  body.wall-scene .room.cover:not(.nowall) {
+    background: linear-gradient(180deg,#ded5d0,#eee7e0 44%,#e8ded5);
+  }
+  body.wall-scene .room.cover:not(.nowall) .scene-m { display:none; }
+  body.wall-scene .room.cover:not(.nowall) .scene-l,
+  body.wall-scene .room.cover:not(.nowall) .scene-r {
+    left:0; right:0; width:100%;
+    height:clamp(190px, 56.3vw, 340px);
+    background-size:100% auto;
+  }
+  body.wall-scene .room.cover:not(.nowall) .scene-l {
+    top:0; bottom:auto;
+    background-position:center top;
+    -webkit-mask-image:linear-gradient(#000 0%,#000 56%,transparent 100%);
+    mask-image:linear-gradient(#000 0%,#000 56%,transparent 100%);
+  }
+  body.wall-scene .room.cover:not(.nowall) .scene-r {
+    top:auto; bottom:0;
+    background-position:center bottom;
+    -webkit-mask-image:linear-gradient(transparent 0%,#000 44%,#000 100%);
+    mask-image:linear-gradient(transparent 0%,#000 44%,#000 100%);
+  }
+}
 </style>
 </head>
 <body>
